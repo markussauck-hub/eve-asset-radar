@@ -31,6 +31,7 @@ head = re.sub(r'<meta name="description" content=".*?">',
 header = between("<header>", "</header>", incl_end=True)
 header = re.sub(r"<h1>.*?</h1>", "<h1>EVE ASSET RADAR</h1>", header)
 header = re.sub(r'<div class="subtitle" id="hublist"></div>', '<div class="subtitle">Dein Inventar · Preistrend Jita</div>', header)
+header = re.sub(r'\s*<a class="btn-ghost" id="to-radar".*?</a>', "", header, flags=re.S)
 header = re.sub(r'<a class="btn-ghost" id="to-tool".*?</a>',
                 '<a class="btn-ghost" id="to-pc" href="https://markussauck-hub.github.io/eve-price-checker/" title="Zum EVE Price Checker"><span class="arrow">⇄</span>PRICE CHECKER</a>\n'
                 '        <a class="btn-ghost" id="to-ih" href="https://markussauck-hub.github.io/eve-invention-helper/" title="Zum EVE Invention Helper"><span class="arrow">⇄</span>INVENTION HELPER</a>',
@@ -74,6 +75,7 @@ const PC_URL = ON_LINCOLNSOFT ? "/price-checker/" : "https://markussauck-hub.git
 const IH_URL = ON_LINCOLNSOFT ? "/invention-helper/" : "https://markussauck-hub.github.io/eve-invention-helper/";
 document.getElementById("to-pc").setAttribute("href", PC_URL);
 document.getElementById("to-ih").setAttribute("href", IH_URL);
+document.getElementById("to-af")?.setAttribute("href", ON_LINCOLNSOFT ? "/agent-finder/" : "https://markussauck-hub.github.io/eveagentfinder/");
 if (ON_LINCOLNSOFT) document.getElementById("to-home")?.setAttribute("href", "/");
 const STATUS = { ok: "var(--pos)", busy: "var(--accent)", warn: "var(--warn)", err: "var(--neg)" };
 '''
